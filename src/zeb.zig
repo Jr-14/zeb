@@ -18,7 +18,7 @@ const SubCommand = enum { uri, uri_component };
 
 fn parseSubCommand(value: []const u8) ?SubCommand {
     if (std.mem.eql(u8, value, "uri")) return .uri;
-    if (std.mem.eql(u8, value, "uriComponent")) return .uri_component;
+    if (std.mem.eql(u8, value, "uri-component")) return .uri_component;
     return null;
 }
 
@@ -46,7 +46,7 @@ pub fn main(init: std.process.Init) !void {
 
     switch (command) {
         .decode => {
-            const sub_command = parseSubCommand(args.next() orelse "") orelse try fail(init.io, "Should only use uri or uriComponent");
+            const sub_command = parseSubCommand(args.next() orelse "") orelse try fail(init.io, "Should only use uri or uri-component");
             const uri = args.next() orelse try fail(init.io, "Requires URL");
             switch (sub_command) {
                 .uri => {
@@ -62,7 +62,7 @@ pub fn main(init: std.process.Init) !void {
             }
         },
         .encode => {
-            const sub_command = parseSubCommand(args.next() orelse "") orelse try fail(init.io, "Should only use uri or uriComponent");
+            const sub_command = parseSubCommand(args.next() orelse "") orelse try fail(init.io, "Should only use uri or uri-component");
             const uri = args.next() orelse try fail(init.io, "Requires URL");
             switch (sub_command) {
                 .uri => {
@@ -78,6 +78,13 @@ pub fn main(init: std.process.Init) !void {
             }
         },
     }
+}
+
+test "parseSubCommand uses kebab-case CLI names" {
+    try std.testing.expectEqual(SubCommand.uri, parseSubCommand("uri").?);
+    try std.testing.expectEqual(SubCommand.uri_component, parseSubCommand("uri-component").?);
+    try std.testing.expectEqual(@as(?SubCommand, null), parseSubCommand("uriComponent"));
+    try std.testing.expectEqual(@as(?SubCommand, null), parseSubCommand(""));
 }
 
 test {
