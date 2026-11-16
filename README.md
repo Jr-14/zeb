@@ -7,13 +7,13 @@ to decode/encode a URI. A simple binary that allows you to do this makes sense.
 
 # CLI usage
 ```text
-zeb <encode|decode> <uri|uri-component> '<value>'
+zeb <encode|decode> <uri|uri-component> [value]
 ```
 
 - `uri`: encode or decode a complete URI, preserving reserved characters such as `/`, `?`, and `&` (including their percent-encoded forms when decoding).
 - `uri-component`: encode or decode an individual value, including reserved characters.
 
-Quote the value to prevent the shell from interpreting spaces or special characters. Results are printed to standard output.
+Quote argument values to prevent the shell from interpreting spaces or special characters. Results are printed to standard output with a trailing newline.
 
 ```sh
 zeb encode uri 'https://example.com/hello world?q=hello world'
@@ -29,7 +29,7 @@ zeb decode uri-component 'hello%20%2Fworld%3F'
 # hello /world?
 ```
 
-Use `uri-component` for a query parameter value or a single path segment—not an entire URL. Unlike `uri`, it escapes separators so they remain part of the value:
+Use `uri-component` for a query parameter value or a single path segment. Unlike `uri`, it escapes separators so they remain part of the value:
 
 ```sh
 zeb encode uri 'https://example.com/search?q=tea&coffee'
