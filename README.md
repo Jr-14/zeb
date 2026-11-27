@@ -5,6 +5,17 @@ Bringing web tooling to binaries.
 It doesn't make sense that functionalities like `decodeURI` needs a node/bun runtime or even worse, a website in order
 to decode/encode a URI. A simple binary that allows you to do this makes sense.
 
+# Build From Source
+**Requirements**
+- zig 0.17.1
+
+From the root of the repository run
+
+```bash
+zig build
+```
+
+
 # CLI usage
 ```text
 zeb <encode|decode> <uri|uri-component> [value]
